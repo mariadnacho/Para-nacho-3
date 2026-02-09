@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para vos 💖</title>
+
+  <style>
+    body {
+      background: black;
+      color: white;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 400px;
+      position: relative;
+      z-index: 2;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+    }
+
+    /* 🎵 BOTÓN DE MÚSICA */
+    .music-btn {
+      background: linear-gradient(135deg, #ff7eb3, #ff758c);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      transition: opacity 0.5s ease;
+    }
+
+    .music-btn.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 💗 CORAZONES */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear forwards;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body onclick="changeVibe()">
+
+  <div class="container">
+
+    <!-- 🎶 MÚSICA -->
+    <audio id="music" loop>
+      <source src="Te amo y mas.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 🎵 BOTÓN -->
+    <button id="musicBtn" class="music-btn" onclick="startMusic(event)">
+      🎶 Reproducir canción
+    </button>
+
+    <!-- CONTENIDO -->
+    <img id="vibeImage" src="foto1.jpg" style="display:none;">
+    <h1 id="phrase">FELIZ 14 DE FEBRERO AMOR HERMOSO &lt;3</h1>
+
+  </div>
+
+  <script>
+    const phrases = [
+      "Feliz 14 de febrero hermoso <3",
+      "Si lees esto te ganaste un cupon por ver una pelicula que quieras",
+      "Yo pensaba que el lila era mi color favorito hasta que vi el marron de tus ojos",
+      "Tus ojos son los mas lindos que vi en la vida",
+      "Sin vos el 14 solamente sera un dia normal",
+      "Te amo mas de lo que imaginas",
+      "No me puedo imaginar un futuro sin vos"
+    ];
+
+    const images = [
+      "foto1.jpg",
+      "foto2.jpg",
+      "foto3.jpg",
+      "foto4.jpg",
+      "foto5.jpg",
+      "foto6.jpg",
+      "foto7.jpg"
+    ];
+
+    let phraseIndex = 0;
+    let imageIndex = 0;
+    let showing = "text";
+
+    const phraseEl = document.getElementById("phrase");
+    const imageEl = document.getElementById("vibeImage");
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+
+    function startMusic(event) {
+      event.stopPropagation();
+      music.currentTime = 0;
+      music.play();
+
+      // ocultar botón
+      musicBtn.classList.add("hide");
+
+      // empezar corazones
+      setInterval(createHeart, 500);
+    }
+
+    function changeVibe() {
+      if (showing === "text") {
+        phraseEl.style.display = "none";
+        imageEl.src = images[imageIndex];
+        imageEl.style.display = "block";
+
+        imageIndex++;
+        if (imageIndex >= images.length) imageIndex = 0;
+
+        showing = "image";
+      } else {
+        imageEl.style.display = "none";
+        phraseEl.textContent = phrases[phraseIndex];
+        phraseEl.style.display = "block";
+
+        phraseIndex++;
+        if (phraseIndex >= phrases.length) phraseIndex = 0;
+
+        showing = "text";
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+  </script>
+
+</body>
+</html>
